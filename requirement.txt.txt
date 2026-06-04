@@ -1,6 +1,0 @@
-Flask
-Flask-CORS
-Pillow
-pypdf
-moviepy
-gunicorn
