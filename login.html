@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to ShrinkFlow - Administration Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific login styling */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+        .form-group label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .form-group input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            width: 100%;
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+        .auth-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            width: 100%;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .remember-me input {
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+        .forgot-pass {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+        .forgot-pass:hover {
+            color: var(--accent);
+        }
+        .success-banner {
+            display: none;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--success);
+            color: var(--text-primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Check -->
+    <script>
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 14h6v6H4zM14 4h6v6h-6zM4 4h6v6H4zM14 14h6v6h-6z"/>
+                        <path d="M14 10l-4 4M10 10l4 4"/>
+                    </svg>
+                </div>
+                <span>ShrinkFlow</span>
+            </a>
+            <nav>
+                <ul style="display: flex; align-items: center; gap: 1.5rem;">
+                    <li><a href="login.html" class="nav-btn" style="border-color: var(--primary); background: var(--primary-glow);">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <section class="hero-section">
+            <h1>Account Portal</h1>
+        </section>
+
+        <!-- Glassmorphism Auth Card -->
+        <article class="dashboard-card" style="max-width: 420px;">
+            <div class="success-banner" id="login-success">
+                Authentication successful! Loading active dashboard...
+            </div>
+            
+            <form id="login-form" onsubmit="handleLoginSubmit(event)">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="name@domain.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-pass">Password</label>
+                    <input type="password" id="login-pass" required placeholder="••••••••">
+                </div>
+                
+                <div class="auth-options">
+                    <label class="remember-me">
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-pass" onclick="alert('Password reset link has been simulated.');">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="primary-btn" style="padding: 0.9rem;">
+                    <span>Access Dashboard</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                </button>
+            </form>
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ShrinkFlow Compression. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            
+            // Store authentication state locally
+            localStorage.setItem('isLoggedIn', 'true');
+            
+            // Show successful login transition
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('login-success').style.display = 'block';
+            
+            // Redirect after brief delay back to home
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+    </script>
+    <script src="common.js"></script>
+</body>
+</html>

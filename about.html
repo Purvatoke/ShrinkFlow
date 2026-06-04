@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About ShrinkFlow - Core Mechanics</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific page adjustments */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .feature-card {
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: var(--transition-smooth);
+            text-align: left;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px var(--primary-glow);
+        }
+        .feature-icon-wrapper {
+            width: 3rem;
+            height: 3rem;
+            background: var(--primary-glow);
+            color: var(--primary);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .feature-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Preserver -->
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 14h6v6H4zM14 4h6v6h-6zM4 4h6v6H4zM14 14h6v6h-6z"/>
+                        <path d="M14 10l-4 4M10 10l4 4"/>
+                    </svg>
+                </div>
+                <span>ShrinkFlow</span>
+            </a>
+            <nav>
+                <ul style="display: flex; align-items: center; gap: 1.5rem;">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" style="color: var(--text-primary);">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#" class="nav-btn" id="nav-logout-btn">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main>
+        
+        <section class="hero-section">
+            <h1>Compression Mechanics</h1>
+            <p>ShrinkFlow utilizes custom server-side and client-side processing structures to achieve maximum compression sizes with zero operational bottlenecks.</p>
+        </section>
+
+        <!-- Dynamic Technology Stack Detail Cards -->
+        <div class="features-grid">
+            
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <!-- Image SVG Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                </div>
+                <h3>Image Compressor</h3>
+                <p>Compress JPG, PNG, GIF, and WEBP images without noticeable quality loss. Reduce image size to save storage and speed up sharing.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <!-- Document SVG Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                </div>
+                <h3>PDF Compressor</h3>
+                <p>Reduce PDF file size while keeping text, images, and formatting clear. Perfect for uploading, emailing, and storing documents.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <!-- Media SVG Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="23 7 16 12 23 17 23 7"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                </div>
+                <h3>Video Compressor</h3>
+                <p>Compress large video files into smaller sizes while maintaining good visual quality. Makes videos easier to upload and share.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <!-- Presentation/Slide SVG Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                        <path d="M12 17v4M8 21h8"/>
+                    </svg>
+                </div>
+                <h3>PPT Compressor</h3>
+                <p>Optimize PowerPoint presentations by compressing images and media files inside slides, reducing overall presentation size.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <!-- Archive ZIP SVG Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <h3>ZIP Compressor</h3>
+                <p>Compress multiple files and folders into a smaller ZIP archive for easier storage, transfer, and sharing.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ShrinkFlow Compression. All rights reserved.</p>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>

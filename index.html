@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Supercharge your files with ShrinkFlow - a premium, cloud-class compression tool for images, PDFs, PPTX, videos, and ZIP archives.">
+    <title>ShrinkFlow - Premium File Compression System</title>
+    
+    <!-- Design Stylesheet Reference -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Auth Preserver -->
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <!-- Premium Navigation Bar -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="nav-logo">
+                <div class="logo-icon">
+                    <!-- Premium Compression SVG Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 14h6v6H4zM14 4h6v6h-6zM4 4h6v6H4zM14 14h6v6h-6z"/>
+                        <path d="M14 10l-4 4M10 10l4 4"/>
+                    </svg>
+                </div>
+                <span>ShrinkFlow</span>
+            </a>
+            <nav>
+                <ul style="display: flex; align-items: center; gap: 1.5rem;">
+                    <li><a href="index.html" id="nav-home">Home</a></li>
+                    <li><a href="about.html" id="nav-about">About</a></li>
+                    <li><a href="contact.html" id="nav-contact">Contact</a></li>
+                    <li><a href="#" class="nav-btn" id="nav-logout-btn">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Hero Introduction Section -->
+        <section class="hero-section">
+            <h1 id="hero-title">File Compression</h1>
+            <p id="hero-desc">Optimize images, PDFs, PPTX slides, videos, and ZIP archives instantly.</p>
+        </section>
+
+        <!-- Compression Dashboard Card -->
+        <article class="dashboard-card">
+            
+            <!-- Drag and Drop Dropzone -->
+            <div class="upload-zone" id="drop-zone">
+                <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.zip,.pptx,.ppt,.mp4,.avi,.mov,.mkv">
+                <div class="upload-icon" id="upload-icon-container">
+                    <!-- Cloud Upload Dynamic SVG -->
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <h3 id="upload-instruction">Drag & Drop file here</h3>
+                <p id="upload-subtext">or click to browse from system</p>
+            </div>
+
+            <!-- Dynamic File Information & Metadata Card -->
+            <div class="file-info-container" id="info-container">
+                <div class="file-info-header">
+                    <div class="file-title-wrapper">
+                        <span class="file-type-badge" id="info-badge">PNG</span>
+                        <span class="file-name" id="info-name">my_highres_image_screenshot.png</span>
+                    </div>
+                    <button class="remove-btn" id="remove-file-btn" aria-label="Remove uploaded file">&times;</button>
+                </div>
+                
+                <div class="file-details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Original Size</span>
+                        <span class="detail-value" id="info-size">8.42 MB</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">File Type</span>
+                        <span class="detail-value" id="info-type">image/png</span>
+                    </div>
+                    <div class="detail-item" id="compressed-size-container" style="display: none;">
+                        <span class="detail-label">Compressed Size</span>
+                        <span class="detail-value" id="info-compressed-size" style="color: var(--success); font-weight: 700;">--</span>
+                    </div>
+                    <!-- Extra slots for dynamic backend metadata like duration or dimensions -->
+                    <div class="detail-item id-meta-item-1" style="display:none;" id="meta-item-1-container">
+                        <span class="detail-label" id="meta-label-1">Dimensions</span>
+                        <span class="detail-value" id="meta-val-1">3840x2160 px</span>
+                    </div>
+                    <div class="detail-item id-meta-item-2" style="display:none;" id="meta-item-2-container">
+                        <span class="detail-label" id="meta-label-2">Pages</span>
+                        <span class="detail-value" id="meta-val-2">12 pages</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Customized Compression Options Panel -->
+            <div class="custom-options-container" id="custom-options-container" style="display: none;">
+                <h4 class="custom-options-title">Customized Compression Settings</h4>
+                
+                <!-- Image / PPTX / ZIP Custom Settings -->
+                <div class="custom-group" id="opt-image-group" style="display: none;">
+                    <div class="option-row">
+                        <div class="label-wrapper">
+                            <label for="opt-image-quality">Compression Quality</label>
+                            <span class="range-value"><span id="val-image-quality">60</span>%</span>
+                        </div>
+                        <input type="range" id="opt-image-quality" min="10" max="100" value="60">
+                    </div>
+                    <div class="option-row">
+                        <div class="label-wrapper">
+                            <label for="opt-image-dim">Max Width/Height</label>
+                            <span class="range-value"><span id="val-image-dim">1200</span>px</span>
+                        </div>
+                        <input type="range" id="opt-image-dim" min="200" max="3840" step="100" value="1200">
+                    </div>
+                </div>
+
+                <!-- PDF Custom Settings -->
+                <div class="custom-group" id="opt-pdf-group" style="display: none;">
+                    <div class="option-row">
+                        <label for="opt-pdf-quality">Compression Level</label>
+                        <select id="opt-pdf-quality" class="custom-select">
+                            <option value="low">Low Quality (Maximum Compression)</option>
+                            <option value="medium" selected>Medium Quality (Standard Compression)</option>
+                            <option value="high">High Quality (Minimum Compression)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Video Custom Settings -->
+                <div class="custom-group" id="opt-video-group" style="display: none;">
+                    <div class="option-row">
+                        <label for="opt-video-res">Target Resolution</label>
+                        <select id="opt-video-res" class="custom-select">
+                            <option value="480p">480p (Standard Web Streaming)</option>
+                            <option value="720p" selected>720p (High Definition)</option>
+                            <option value="1080p">1080p (Full HD)</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <label for="opt-video-bitrate">Video Bitrate</label>
+                        <select id="opt-video-bitrate" class="custom-select">
+                            <option value="800k">800 kbps (High Compression)</option>
+                            <option value="1200k" selected>1200 kbps (Standard Quality)</option>
+                            <option value="2000k">2000 kbps (Excellent Quality)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button Container -->
+            <div class="btn-container" id="action-btn-container">
+                <div class="btn-group-row">
+                    <button class="primary-btn" id="compress-btn">
+                        <span class="spinner" id="btn-spinner"></span>
+                        <span id="btn-text">Standard Compress</span>
+                        <!-- Compression Download SVG -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="btn-arrow-icon">
+                            <path d="M12 5v14M19 12l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <button class="secondary-btn" id="customize-btn">
+                        <span id="custom-btn-text">Customize Options</span>
+                        <!-- Gears SVG Icon -->
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="btn-gear-icon">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </article>
+
+    </main>
+
+    <!-- Unified Premium Footer -->
+    <footer>
+        <p>&copy; 2026 ShrinkFlow Compression. All rights reserved.</p>
+    </footer>
+
+    <!-- Frontend Core Scripts -->
+    <script src="common.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
